@@ -1,11 +1,4 @@
 @font-face {
-  font-family: "Top Luxury";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/top-luxury.woff2") format("woff2");
-}
-@font-face {
   font-family: "Cormorant Garamond";
   font-style: normal;
   font-display: swap;
@@ -51,7 +44,7 @@
   --light-surface: #ebe1d3;
   --light-ink: #211a15;
   --max: 1240px;
-  --serif: "Top Luxury", "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --sans: "Jost", "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
@@ -2196,7 +2189,7 @@ html:not(.js) .portfolio-count {
 .field-hint {
   margin: 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 
 .visually-hidden {
@@ -2256,16 +2249,20 @@ html:not(.js) .portfolio-count {
   display: flex;
   grid-column: 1 / -1;
   align-items: flex-start;
-  gap: 11px;
-  color: var(--muted);
-  font-size: 0.88rem;
+  gap: 12px;
+  padding-block: 10px;
+  color: var(--cream-2);
+  font-size: 0.95rem;
+  cursor: pointer;
 }
 
 .check-field input {
-  width: 18px;
-  height: 18px;
-  margin-top: 4px;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: 0;
   accent-color: var(--gold);
+  cursor: pointer;
 }
 
 .form-note {
@@ -2822,13 +2819,15 @@ html:not(.js) .portfolio-count {
 
 .footer-column ul {
   display: grid;
-  gap: 10px;
+  gap: 6px;
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .footer-column a {
+  display: inline-block;
+  padding-block: 2px;
   color: var(--muted);
   text-decoration: none;
 }
@@ -4074,22 +4073,67 @@ body.event-modal-open {
   font-size: clamp(2rem, 3.6vw, 3.1rem);
 }
 
-.industry-grid--home {
-  grid-template-columns: repeat(4, 1fr);
+.service-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 40px) clamp(16px, 2vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.industry-grid--home .industry-card {
-  min-height: 0;
-  padding: clamp(22px, 2.6vw, 34px);
+.service-tile {
+  display: block;
+  color: var(--light-ink);
+  text-decoration: none;
 }
 
-.industry-grid--home .industry-card h3 {
-  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+.service-tile picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--cream-2);
 }
 
-.industry-grid--home .industry-card p {
-  margin-top: 12px;
+.service-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 200ms ease;
+}
+
+.service-tile:hover img {
+  opacity: 0.88;
+}
+
+.service-tile h3 {
+  margin-top: 16px;
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+}
+
+.service-tile:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.service-tile p {
+  margin-top: 6px;
+  color: #5b4d40;
   font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .service-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .service-tile p {
+    font-size: 0.875rem;
+  }
 }
 
 .portfolio-link {
@@ -4154,10 +4198,6 @@ body.event-modal-open {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.2;
-}
-
-.home-proof__motto em {
-  font-style: normal;
 }
 
 .home-proof__rating {
@@ -4337,10 +4377,6 @@ body.event-modal-open {
 }
 
 @media (max-width: 1040px) {
-  .industry-grid--home {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .portfolio-link .portfolio-preview {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -4362,10 +4398,6 @@ body.event-modal-open {
 }
 
 @media (max-width: 760px) {
-  .industry-grid--home {
-    grid-template-columns: 1fr;
-  }
-
   .portfolio-link .portfolio-preview {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
