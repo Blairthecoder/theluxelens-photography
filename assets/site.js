@@ -302,7 +302,7 @@ if (storyDataNode && portfolioViewer) {
   action.href = bookingLink.href;
   action.target = "_blank";
   action.rel = "noopener";
-  action.textContent = "Check Availability";
+  action.textContent = "Check availability";
   bar.append(action);
   document.body.append(bar);
 
