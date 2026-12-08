@@ -145,11 +145,10 @@ a {
 .eyebrow {
   margin: 0;
   color: var(--gold);
-  font-size: 0.74rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.01em;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 h1,
@@ -206,19 +205,23 @@ p {
   border-radius: 0;
   background: var(--gold);
   color: var(--ink);
-  font-size: 0.76rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  text-transform: uppercase;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .button:hover {
   background: var(--gold-light);
-  transform: translateY(-2px);
+  border-color: var(--gold-light);
+}
+
+.button:active {
+  background: var(--gold);
 }
 
 @media (max-width: 380px) {
@@ -291,10 +294,9 @@ p {
 .brand-copy small {
   margin-top: 6px;
   color: var(--muted);
-  font-size: 0.58rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .desktop-nav {
@@ -343,8 +345,8 @@ p {
 }
 
 .nav-book {
-  padding: 12px 17px;
-  font-size: 0.72rem;
+  padding: 12px 18px;
+  font-size: 0.9rem;
 }
 
 .menu-toggle {
@@ -356,6 +358,7 @@ p {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--cream);
+  cursor: pointer;
 }
 
 .menu-toggle svg {
@@ -479,7 +482,7 @@ p {
 
 .trust-list strong {
   display: block;
-  margin-top: 9px;
+  margin-top: 0;
   color: var(--cream);
   font-family: var(--serif);
   font-size: clamp(1.3rem, 1.9vw, 1.6rem);
@@ -491,10 +494,9 @@ p {
 
 .trust-list span {
   color: var(--gold);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .trust-list p {
@@ -511,7 +513,6 @@ p {
   padding-block: clamp(92px, 14vw, 190px);
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle at 82% 42%, rgba(211, 174, 99, 0.12), transparent 30%),
     var(--ink);
 }
 
@@ -523,7 +524,7 @@ p {
   aspect-ratio: 1;
   border: 1px solid rgba(211, 174, 99, 0.16);
   border-radius: 50%;
-  content: "";
+  content: none;
   transform: translateY(-50%);
 }
 
@@ -735,13 +736,12 @@ p {
   padding: 13px 18px;
   border: 1px solid #8c6425;
   color: #5f4218;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  text-transform: uppercase;
   transition: background 180ms ease, color 180ms ease;
 }
 
@@ -807,15 +807,14 @@ p {
 
 .review-feature__meta > p:last-child {
   color: #6e6257;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .review-stars {
   margin-top: 26px;
-  color: #8f6a2e;
+  color: #6f4f1b;
   font-size: 1rem;
   letter-spacing: 0.22em;
 }
@@ -840,9 +839,8 @@ p {
   gap: 2px;
   margin-top: 30px;
   color: #574b40;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
 }
 
 .review-feature blockquote footer strong {
@@ -890,9 +888,8 @@ p {
 .package-card__price span {
   color: #574b40;
   font-family: var(--sans);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
 }
 
 .package-card ul {
@@ -1074,9 +1071,8 @@ p {
   display: grid;
   gap: 2px;
   color: var(--muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
 }
 
 .client-quote figcaption strong {
@@ -1135,14 +1131,13 @@ p {
 .industry-card:hover {
   z-index: 1;
   background: #2b211a;
-  transform: translateY(-3px);
 }
 
 .industry-card > span {
   color: var(--gold);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .industry-card h3 {
@@ -1163,7 +1158,6 @@ p {
 .newsletter-section {
   border-block: 1px solid var(--line);
   background:
-    radial-gradient(circle at 15% 50%, rgba(211, 174, 99, 0.12), transparent 28%),
     #0c0a09;
 }
 
@@ -1203,10 +1197,9 @@ p {
 
 .update-kicker {
   color: var(--cream-2);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .update-kicker span {
@@ -1226,10 +1219,9 @@ p {
 
 .service-card__copy span {
   color: var(--gold-light);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .service-card__copy h3 {
@@ -1424,8 +1416,7 @@ p {
 .cta-panel::before {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(211, 174, 99, 0.13), transparent 54%);
-  content: "";
+  content: none;
 }
 
 .cta-panel > * {
@@ -1529,8 +1520,7 @@ main:has(.page-hero--service-individual-headshots) > .section {
 .page-hero--brand {
   isolation: isolate;
   background:
-    radial-gradient(circle at 78% 48%, rgba(211, 174, 99, 0.18), transparent 28%),
-    linear-gradient(135deg, #120f0d 0%, #1d1712 58%, #0c0a09 100%);
+    var(--ink);
 }
 
 .page-hero--brand::before,
@@ -1539,7 +1529,7 @@ main:has(.page-hero--service-individual-headshots) > .section {
   z-index: -1;
   border: 1px solid rgba(211, 174, 99, 0.13);
   border-radius: 50%;
-  content: "";
+  content: none;
   pointer-events: none;
 }
 
@@ -1558,6 +1548,7 @@ main:has(.page-hero--service-individual-headshots) > .section {
 }
 
 .page-hero__brandmark {
+  display: none;
   position: absolute;
   z-index: 0;
   top: 50%;
@@ -1647,10 +1638,9 @@ main:has(.page-hero--service-individual-headshots) > .section {
 
 .headshot-offer__facts small {
   color: #695d51;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .headshot-offer__details {
@@ -1790,10 +1780,9 @@ main:has(.page-hero--service-individual-headshots) > .section {
   background: transparent;
   color: var(--cream-2);
   cursor: pointer;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .filter-button:hover {
@@ -1932,10 +1921,9 @@ html:not(.js) .portfolio-count {
 .portfolio-story__copy > span,
 .portfolio-story__copy small {
   color: var(--gold-light);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .portfolio-story__copy strong {
@@ -2008,10 +1996,9 @@ html:not(.js) .portfolio-count {
   background: transparent;
   color: var(--cream);
   cursor: pointer;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .portfolio-viewer__figure {
@@ -2031,10 +2018,9 @@ html:not(.js) .portfolio-count {
 .portfolio-viewer__figure figcaption {
   margin-top: 12px;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .portfolio-viewer__controls {
@@ -2101,11 +2087,10 @@ html:not(.js) .portfolio-count {
   padding: 30px 16px 13px;
   background: linear-gradient(transparent, rgba(12, 9, 7, 0.82));
   color: var(--cream);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   opacity: 0;
-  text-transform: uppercase;
   transition: opacity 180ms ease;
 }
 
@@ -2135,10 +2120,9 @@ html:not(.js) .portfolio-count {
 .contact-card span {
   display: block;
   color: var(--gold);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .contact-card a,
@@ -2199,10 +2183,9 @@ html:not(.js) .portfolio-count {
   margin: 0 0 14px;
   padding: 0;
   color: var(--gold);
-  font-size: 0.69rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .form-group[hidden],
@@ -2234,10 +2217,9 @@ html:not(.js) .portfolio-count {
 
 .field label {
   color: var(--cream-2);
-  font-size: 0.69rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .field input,
@@ -2309,17 +2291,15 @@ html:not(.js) .portfolio-count {
   padding: 44px;
   border-right: 1px solid var(--line);
   background:
-    radial-gradient(circle at 50% 35%, rgba(211, 174, 99, 0.18), transparent 34%),
     #0c0a09;
   text-align: center;
 }
 
 .event-feature__date > span {
   color: var(--gold);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .event-feature__date strong {
@@ -2334,11 +2314,10 @@ html:not(.js) .portfolio-count {
 .event-feature__date p {
   margin-top: 34px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   line-height: 1.8;
-  text-transform: uppercase;
 }
 
 .event-feature__copy {
@@ -2380,10 +2359,9 @@ html:not(.js) .portfolio-count {
 
 .event-facts dt {
   color: var(--gold);
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .event-facts dd {
@@ -2433,7 +2411,6 @@ html:not(.js) .portfolio-count {
   padding: clamp(42px, 7vw, 88px);
   border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 12% 20%, rgba(211, 174, 99, 0.13), transparent 30%),
     var(--ink-soft);
 }
 
@@ -2458,10 +2435,9 @@ html:not(.js) .portfolio-count {
 
 .updates-form__email span {
   color: var(--cream-2);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .updates-form__email input {
@@ -2530,7 +2506,6 @@ html:not(.js) .portfolio-count {
 }
 
 .newsletter-issue__cover:hover {
-  transform: translateY(-5px);
   box-shadow: 0 34px 78px rgba(42, 30, 20, 0.28);
 }
 
@@ -2565,10 +2540,9 @@ html:not(.js) .portfolio-count {
   padding: 9px 12px;
   border: 1px solid rgba(91, 72, 54, 0.28);
   color: #5e5145;
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .newsletter-issue__copy .button-row {
@@ -2665,10 +2639,9 @@ html:not(.js) .portfolio-count {
   gap: 7px 14px;
   margin-top: 22px;
   color: #9e9185;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .journal-card__copy > .text-link {
@@ -2793,7 +2766,6 @@ html:not(.js) .portfolio-count {
   padding: clamp(34px, 6vw, 62px);
   border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 92% 10%, rgba(211, 174, 99, 0.14), transparent 34%),
     var(--ink-soft);
 }
 
@@ -2843,10 +2815,9 @@ html:not(.js) .portfolio-count {
 
 .footer-column h2 {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .footer-column ul {
@@ -2991,7 +2962,6 @@ html:not(.js) .portfolio-count {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 92% 8%, rgba(211, 174, 99, 0.19), transparent 37%),
     #100d0b;
 }
 
@@ -3027,11 +2997,10 @@ html:not(.js) .portfolio-count {
   padding-left: 20px;
   border-left: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.73rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   line-height: 1.55;
-  text-transform: uppercase;
 }
 
 .event-modal__event h2 {
@@ -3055,10 +3024,9 @@ html:not(.js) .portfolio-count {
   z-index: 1;
   margin-top: 18px;
   color: var(--gold-light);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .event-modal__event .button {
@@ -3106,10 +3074,9 @@ html:not(.js) .portfolio-count {
 
 .event-modal__email span {
   color: var(--cream-2);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .event-modal__email input {
@@ -3180,10 +3147,9 @@ html:not(.js) .portfolio-count {
 }
 
 .event-modal-trigger span {
-  font-size: 0.66rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .event-modal-trigger strong {
@@ -3348,7 +3314,7 @@ body.event-modal-open {
   }
 
   .brand-copy small {
-    font-size: 0.5rem;
+    font-size: 0.75rem;
   }
 
   .hero-grid {
@@ -4039,7 +4005,7 @@ body.event-modal-open {
 
   .event-modal__date span {
     padding-left: 12px;
-    font-size: 0.64rem;
+    font-size: 0.8125rem;
   }
 
   .event-modal__event h2 {
@@ -4191,7 +4157,7 @@ body.event-modal-open {
 }
 
 .home-proof__motto em {
-  color: #7b571f;
+  font-style: normal;
 }
 
 .home-proof__rating {
@@ -4234,9 +4200,8 @@ body.event-modal-open {
   gap: 2px;
   margin-top: 12px;
   color: #574b40;
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
 }
 
 .home-proof__quote footer strong {
@@ -4270,7 +4235,6 @@ body.event-modal-open {
 
 .ways-card:hover {
   border-color: var(--gold);
-  transform: translateY(-3px);
 }
 
 .ways-card picture {
@@ -4349,10 +4313,9 @@ body.event-modal-open {
 
 .lens-list time {
   color: #574b40;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 .lens-list h3 {
@@ -4482,8 +4445,8 @@ body.event-modal-open {
   .filter-button {
     flex: 0 0 auto;
     padding: 0 16px;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
     white-space: nowrap;
   }
 
