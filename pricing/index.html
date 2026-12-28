@@ -29,6 +29,50 @@
     gtag("js", new Date());
     gtag("config", "G-KGQ1ZGCMS7");
   </script>
+  <style>
+    /* Pricing page only */
+    .pricing-page .price-nav { position: sticky; top: var(--price-top, 85px); z-index: 90; background: var(--ink); border-block: 1px solid var(--line); }
+    .pricing-page .price-nav ul { display: flex; gap: 8px; margin-block: 0; padding: 10px 0; overflow-x: auto; list-style: none; scrollbar-width: thin; }
+    .pricing-page .price-nav li { flex: 1 0 auto; }
+    .pricing-page .price-nav a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 8px 14px; border: 1px solid #8d7a55; color: var(--cream); text-align: center; text-decoration: none; line-height: 1.3; white-space: nowrap; }
+    .pricing-page .price-nav a:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .pricing-page .price-nav small { color: var(--gold-light); font-size: 0.8rem; }
+    .pricing-page .price-nav a:hover small { color: var(--ink); }
+    .pricing-page .price-nav a:focus-visible { outline-offset: -5px; }
+
+    .pricing-page .price-section { padding-block: clamp(48px, 6vw, 80px); scroll-margin-top: calc(var(--price-top, 85px) + 74px); }
+    .pricing-page .price-section--alt { background: #e0d3bf; }
+    .pricing-page .price-section h2 { margin-top: 10px; font-size: clamp(2.1rem, 3.6vw, 3.1rem); }
+    .pricing-page .price-section .eyebrow { color: #5f4210; font-size: 0.82rem; }
+    .pricing-page .price-intro { margin-top: 10px; color: #3d342c; font-size: 1.0625rem; }
+
+    .pricing-page .package-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; }
+    .pricing-page .package-card { gap: 16px; padding: clamp(22px, 2.2vw, 30px); background: #fffaf2; border: 1px solid #c9b794; border-top: 5px solid #8a6424; box-shadow: 0 10px 28px -18px rgba(33, 26, 21, 0.45); }
+    .pricing-page .package-card h3 { font-size: 1.75rem; }
+    .pricing-page .package-card__price { width: 100%; padding-bottom: 14px; border-bottom: 1px solid #d8c9ab; font-size: 2.9rem; }
+    .pricing-page .package-card__price span { display: block; margin-top: 8px; color: #4a3f35; font-size: 0.9rem; letter-spacing: 0.06em; }
+    .pricing-page .package-card ul { color: #2b241e; font-size: 1rem; line-height: 1.5; }
+    .pricing-page .package-card__note { width: 100%; margin-top: auto; padding: 10px 12px; background: #f0e6d3; color: #2b241e; font-size: 0.9375rem; line-height: 1.5; }
+    .pricing-page .package-card .button { width: 100%; margin-top: 0; border-color: #6b4a12; font-size: 0.85rem; text-align: center; }
+
+    /* The sitewide pale-gold focus ring disappears on cream */
+    .pricing-page .price-section :focus-visible { outline-color: #5f4210; }
+
+    .pricing-page .price-back { display: none; }
+    @media (max-width: 760px) {
+      /* Every category visible at once: a two-column grid, no sideways scrolling */
+      .pricing-page .price-nav { position: static; scroll-margin-top: var(--price-top, 75px); }
+      .pricing-page .price-nav ul { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+      .pricing-page .price-nav li:last-child { grid-column: 1 / -1; }
+      .pricing-page .price-nav a { height: 100%; white-space: normal; }
+      .pricing-page .price-section { scroll-margin-top: var(--price-top, 75px); }
+      .pricing-page .price-back { display: flex; width: fit-content; min-height: 44px; align-items: center; margin: 24px auto 0; color: #2b241e; text-decoration: underline; }
+    }
+    @media (max-height: 500px) {
+      .pricing-page .price-nav { position: static; }
+      .pricing-page .price-section { scroll-margin-top: var(--price-top, 85px); }
+    }
+  </style>
 </head>
 <body>
   
@@ -60,7 +104,7 @@
       <a class="button" href="https://theluxelens.pixieset.com/booking" target="_blank" rel="noopener">Book a session</a>
     </nav>
     
-    <main id="main-content" class="service-page">
+    <main id="main-content" class="service-page pricing-page">
     <section class="page-hero page-hero--brand page-hero--conversion">
       <div class="page-hero__brandmark" aria-hidden="true">
         <svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64">
@@ -77,73 +121,91 @@
         <div class="button-row page-hero__actions"><a class="button" href="https://theluxelens.pixieset.com/booking" target="_blank" rel="noopener">Book on Pixieset</a><a class="button button--ghost" href="/contact/#inquiry-form">Request a custom quote</a></div>
       </div>
     </section>
-        <section class="section section--light" aria-labelledby="pricing-sessions-title">
+        <nav class="price-nav" id="price-nav" aria-label="Pricing categories">
+        <ul class="container">
+          <li><a href="#portraits"><span>Portraits</span><small>from $100</small></a></li>
+          <li><a href="#maternity"><span>Maternity</span><small>from $175</small></a></li>
+          <li><a href="#engagement"><span>Engagement</span><small>from $150</small></a></li>
+          <li><a href="#weddings"><span>Weddings</span><small>from $500</small></a></li>
+          <li><a href="#events"><span>Events &amp; headshots</span><small>from $60</small></a></li>
+          <li><a href="#teams"><span>Team headshots</span><small>from $875</small></a></li>
+          <li><a href="#seasonal"><span>Seasonal</span><small>from $50</small></a></li>
+        </ul>
+      </nav>
+        <section class="section section--light price-section" id="portraits" aria-labelledby="pricing-sessions-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Portraits</p><h2 id="pricing-sessions-title">Standard Sessions</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Portraits</p><h2 id="pricing-sessions-title">Standard Sessions</h2><p class="price-intro">One-hour portrait sessions, in the studio or on location.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>Studio Collection</h3><p class="package-card__price">$175 <span>1 hour</span></p><ul><li>Guided studio session with posing direction</li><li>1–2 outfit looks</li><li>10 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking/studio-session-the-luxe-lens-copy" target="_blank" rel="noopener">Book a studio session</a></article>
-              <article class="package-card"><h3>Signature Collection</h3><p class="package-card__price">$100 <span>1 hour</span></p><ul><li>Guided on-location session, your spot or ours to recommend</li><li>1–2 outfit looks</li><li>10 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking" target="_blank" rel="noopener">Book a signature session</a></article>
+              <article class="package-card"><h3>Studio Collection</h3><p class="package-card__price">$175 <span>1 hour</span></p><ul><li>Guided studio session with posing direction</li><li>1–2 outfit looks</li><li>10 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking/studio-session-the-luxe-lens-copy" target="_blank" rel="noopener" aria-label="Book a studio session: Studio Collection">Book a studio session</a></article>
+              <article class="package-card"><h3>Signature Collection</h3><p class="package-card__price">$100 <span>1 hour</span></p><ul><li>Guided on-location session, your spot or ours to recommend</li><li>1–2 outfit looks</li><li>10 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking" target="_blank" rel="noopener" aria-label="Book a signature session: Signature Collection">Book a signature session</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
-        <section class="section section--light" aria-labelledby="pricing-maternity-title">
+        <section class="section section--light price-section price-section--alt" id="maternity" aria-labelledby="pricing-maternity-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Maternity</p><h2 id="pricing-maternity-title">Maternity Sessions</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Maternity</p><h2 id="pricing-maternity-title">Maternity Sessions</h2><p class="price-intro">Studio, outdoor, or both, with posing direction throughout.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>Maternity Studio</h3><p class="package-card__price">$250 <span>60 minutes</span></p><ul><li>Posing direction for mom and partner or family</li><li>Up to 2 outfit looks (your wardrobe)</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about studio</a></article>
-              <article class="package-card"><h3>Maternity Outdoor</h3><p class="package-card__price">$175 <span>60 minutes</span></p><ul><li>On location with posing direction</li><li>Up to 3 outfit looks</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about outdoor</a></article>
-              <article class="package-card"><h3>Maternity Combined</h3><p class="package-card__price">$400 <span>2 sessions</span></p><ul><li>One studio and one on location, 60 minutes each</li><li>Up to 4 outfit looks total</li><li>25 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about combined</a></article>
+              <article class="package-card"><h3>Maternity Studio</h3><p class="package-card__price">$250 <span>60 minutes</span></p><ul><li>Posing direction for mom and partner or family</li><li>Up to 2 outfit looks (your wardrobe)</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about studio: Maternity Studio">Ask about studio</a></article>
+              <article class="package-card"><h3>Maternity Outdoor</h3><p class="package-card__price">$175 <span>60 minutes</span></p><ul><li>On location with posing direction</li><li>Up to 3 outfit looks</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about outdoor: Maternity Outdoor">Ask about outdoor</a></article>
+              <article class="package-card"><h3>Maternity Combined</h3><p class="package-card__price">$400 <span>2 sessions</span></p><ul><li>One studio and one on location, 60 minutes each</li><li>Up to 4 outfit looks total</li><li>25 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about combined: Maternity Combined">Ask about combined</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
-        <section class="section section--light" aria-labelledby="pricing-engagement-title">
+        <section class="section section--light price-section" id="engagement" aria-labelledby="pricing-engagement-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Engagement</p><h2 id="pricing-engagement-title">Engagement Sessions</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Engagement</p><h2 id="pricing-engagement-title">Engagement Sessions</h2><p class="price-intro">Studio, outdoor, or both, for the two of you.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>Engagement Studio</h3><p class="package-card__price">$225 <span>60 minutes</span></p><ul><li>Guided studio session with posing direction</li><li>Up to 2 outfit looks</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about studio</a></article>
-              <article class="package-card"><h3>Engagement Outdoor</h3><p class="package-card__price">$150 <span>60 minutes</span></p><ul><li>Guided session on location</li><li>Up to 2 outfit looks</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about outdoor</a></article>
-              <article class="package-card"><h3>Engagement Combined</h3><p class="package-card__price">$350 <span>2 sessions</span></p><ul><li>One studio and one on location, 60 minutes each</li><li>Up to 4 outfit looks total</li><li>25 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about combined</a></article>
+              <article class="package-card"><h3>Engagement Studio</h3><p class="package-card__price">$225 <span>60 minutes</span></p><ul><li>Guided studio session with posing direction</li><li>Up to 2 outfit looks</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about studio: Engagement Studio">Ask about studio</a></article>
+              <article class="package-card"><h3>Engagement Outdoor</h3><p class="package-card__price">$150 <span>60 minutes</span></p><ul><li>Guided session on location</li><li>Up to 2 outfit looks</li><li>12 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about outdoor: Engagement Outdoor">Ask about outdoor</a></article>
+              <article class="package-card"><h3>Engagement Combined</h3><p class="package-card__price">$350 <span>2 sessions</span></p><ul><li>One studio and one on location, 60 minutes each</li><li>Up to 4 outfit looks total</li><li>25 high-res, fully edited photos</li><li>5-day turnaround</li><li>Private online gallery</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about combined: Engagement Combined">Ask about combined</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
-        <section class="section section--light" aria-labelledby="pricing-wedding-title">
+        <section class="section section--light price-section price-section--alt" id="weddings" aria-labelledby="pricing-wedding-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Weddings</p><h2 id="pricing-wedding-title">Wedding Collections</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Weddings</p><h2 id="pricing-wedding-title">Wedding Collections</h2><p class="price-intro">From a courthouse ceremony to full-day coverage.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>Intimate</h3><p class="package-card__price">$500 <span>2 hours</span></p><ul><li>Courthouse wedding, elopement, or small ceremony</li><li>Ceremony, portraits, and key candid moments</li><li>25 high-res, fully edited photos</li><li>1-week turnaround</li></ul><p class="package-card__note">50% deposit to book. Balance due 7 days before the date.</p><a class="button" href="/contact/#inquiry-form">Ask about your date</a></article>
-              <article class="package-card"><h3>Classic</h3><p class="package-card__price">$1,200 <span>5 hours</span></p><ul><li>Getting ready, ceremony, portraits, and reception highlights</li><li>125 high-res, fully edited photos</li><li>Timeline planning consultation</li><li>3-week turnaround</li></ul><p class="package-card__note">50% deposit to book. Balance due 7 days before the date.</p><a class="button" href="/contact/#inquiry-form">Ask about your date</a></article>
-              <article class="package-card"><h3>Luxe</h3><p class="package-card__price">$2,500 <span>8 hours</span></p><ul><li>Getting ready through reception</li><li>Second photographer</li><li>300+ high-res, fully edited photos</li><li>Complimentary engagement session (studio or outdoor)</li><li>Timeline planning consultation</li><li>4-week turnaround</li></ul><p class="package-card__note">50% deposit to book. Balance due 14 days before the date.</p><a class="button" href="/contact/#inquiry-form">Ask about your date</a></article>
-              <article class="package-card"><h3>The Full Story</h3><p class="package-card__price">$1,500 <span>wedding + engagement</span></p><ul><li>Classic wedding: 5 hours, 125 edited photos</li><li>Engagement Combined: studio and outdoor, 25 edited photos</li><li>One booking, one deposit</li><li>Upgrade to Luxe coverage available</li></ul><p class="package-card__note">50% deposit to book. Balance due 7 days before the date.</p><a class="button" href="/contact/#inquiry-form">Ask about your date</a></article>
+              <article class="package-card"><h3>Intimate</h3><p class="package-card__price">$500 <span>2 hours</span></p><ul><li>Courthouse wedding, elopement, or small ceremony</li><li>Ceremony, portraits, and key candid moments</li><li>25 high-res, fully edited photos</li><li>1-week turnaround</li></ul><p class="package-card__note">50% deposit to book. Balance due 7 days before the date.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your date: Intimate">Ask about your date</a></article>
+              <article class="package-card"><h3>Classic</h3><p class="package-card__price">$1,200 <span>5 hours</span></p><ul><li>Getting ready, ceremony, portraits, and reception highlights</li><li>125 high-res, fully edited photos</li><li>Timeline planning consultation</li><li>3-week turnaround</li></ul><p class="package-card__note">50% deposit to book. Balance due 7 days before the date.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your date: Classic">Ask about your date</a></article>
+              <article class="package-card"><h3>Luxe</h3><p class="package-card__price">$2,500 <span>8 hours</span></p><ul><li>Getting ready through reception</li><li>Second photographer</li><li>300+ high-res, fully edited photos</li><li>Complimentary engagement session (studio or outdoor)</li><li>Timeline planning consultation</li><li>4-week turnaround</li></ul><p class="package-card__note">50% deposit to book. Balance due 14 days before the date.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your date: Luxe">Ask about your date</a></article>
+              <article class="package-card"><h3>The Full Story</h3><p class="package-card__price">$1,500 <span>wedding + engagement</span></p><ul><li>Classic wedding: 5 hours, 125 edited photos</li><li>Engagement Combined: studio and outdoor, 25 edited photos</li><li>One booking, one deposit</li><li>Upgrade to Luxe coverage available</li></ul><p class="package-card__note">50% deposit to book. Balance due 7 days before the date.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your date: The Full Story">Ask about your date</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
-        <section class="section section--light" aria-labelledby="pricing-event-title">
+        <section class="section section--light price-section" id="events" aria-labelledby="pricing-event-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Events and headshots</p><h2 id="pricing-event-title">Events and Individual Headshots</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Events and headshots</p><h2 id="pricing-event-title">Events and Individual Headshots</h2><p class="price-intro">Live event coverage and individual headshots.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>The Event Collection</h3><p class="package-card__price">$300 <span>2-hour minimum</span></p><ul><li>Candid, detail-focused live coverage</li><li>Access to all photos taken</li><li>Private online gallery</li><li>Local travel included</li><li>5-day turnaround</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking" target="_blank" rel="noopener">Book event coverage</a></article>
-              <article class="package-card"><h3>Professional Headshot Collection</h3><p class="package-card__price">$60 <span>30 minutes</span></p><ul><li>At your desired location</li><li>Posing and expression coaching</li><li>3 retouched final headshots</li><li>2-day (48-hour) turnaround</li></ul><p class="package-card__note">50% deposit to book. 24-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking/professional-headshot" target="_blank" rel="noopener">Book a headshot</a></article>
+              <article class="package-card"><h3>The Event Collection</h3><p class="package-card__price">$300 <span>2-hour minimum</span></p><ul><li>Candid, detail-focused live coverage</li><li>Access to all photos taken</li><li>Private online gallery</li><li>Local travel included</li><li>5-day turnaround</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking" target="_blank" rel="noopener" aria-label="Book event coverage: The Event Collection">Book event coverage</a></article>
+              <article class="package-card"><h3>Professional Headshot Collection</h3><p class="package-card__price">$60 <span>30 minutes</span></p><ul><li>At your desired location</li><li>Posing and expression coaching</li><li>3 retouched final headshots</li><li>2-day (48-hour) turnaround</li></ul><p class="package-card__note">50% deposit to book. 24-hour notice to reschedule or cancel.</p><a class="button" href="https://theluxelens.pixieset.com/booking/professional-headshot" target="_blank" rel="noopener" aria-label="Book a headshot: Professional Headshot Collection">Book a headshot</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
-        <section class="section section--light" aria-labelledby="pricing-corporate-title">
+        <section class="section section--light price-section price-section--alt" id="teams" aria-labelledby="pricing-corporate-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Corporate</p><h2 id="pricing-corporate-title">Team Headshots</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Corporate</p><h2 id="pricing-corporate-title">Team Headshots</h2><p class="price-intro">On-site headshots for up to 100 people.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>Up to 25 People</h3><p class="package-card__price">$875 <span>about 3 hours</span></p><ul><li>On-site team headshots</li><li>Portable studio lighting and backdrop</li><li>Posing and expression coaching</li><li>1 retouched headshot per person</li><li>Individual download links</li><li>5-business-day turnaround</li><li>Local travel included</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about your team</a></article>
-              <article class="package-card"><h3>Up to 50 People</h3><p class="package-card__price">$1,500 <span>about 5 hours</span></p><ul><li>On-site team headshots</li><li>Portable studio lighting and backdrop</li><li>Posing and expression coaching</li><li>1 retouched headshot per person</li><li>Individual download links</li><li>5-business-day turnaround</li><li>Local travel included</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about your team</a></article>
-              <article class="package-card"><h3>Up to 100 People</h3><p class="package-card__price">$2,500 <span>about 9 hours</span></p><ul><li>On-site team headshots (second day available if needed)</li><li>Portable studio lighting and backdrop</li><li>Posing and expression coaching</li><li>1 retouched headshot per person</li><li>Individual download links</li><li>7-business-day turnaround</li><li>Local travel included</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about your team</a></article>
+              <article class="package-card"><h3>Up to 25 People</h3><p class="package-card__price">$875 <span>about 3 hours</span></p><ul><li>On-site team headshots</li><li>Portable studio lighting and backdrop</li><li>Posing and expression coaching</li><li>1 retouched headshot per person</li><li>Individual download links</li><li>5-business-day turnaround</li><li>Local travel included</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your team: Up to 25 People">Ask about your team</a></article>
+              <article class="package-card"><h3>Up to 50 People</h3><p class="package-card__price">$1,500 <span>about 5 hours</span></p><ul><li>On-site team headshots</li><li>Portable studio lighting and backdrop</li><li>Posing and expression coaching</li><li>1 retouched headshot per person</li><li>Individual download links</li><li>5-business-day turnaround</li><li>Local travel included</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your team: Up to 50 People">Ask about your team</a></article>
+              <article class="package-card"><h3>Up to 100 People</h3><p class="package-card__price">$2,500 <span>about 9 hours</span></p><ul><li>On-site team headshots (second day available if needed)</li><li>Portable studio lighting and backdrop</li><li>Posing and expression coaching</li><li>1 retouched headshot per person</li><li>Individual download links</li><li>7-business-day turnaround</li><li>Local travel included</li></ul><p class="package-card__note">50% deposit to book. 48-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about your team: Up to 100 People">Ask about your team</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
-        <section class="section section--light" aria-labelledby="pricing-seasonal-title">
+        <section class="section section--light price-section" id="seasonal" aria-labelledby="pricing-seasonal-title">
           <div class="container">
-            <div class="section-head"><div><p class="eyebrow">Seasonal</p><h2 id="pricing-seasonal-title">Seasonal Sessions</h2></div></div>
+            <div class="section-head"><div><p class="eyebrow">Seasonal</p><h2 id="pricing-seasonal-title">Seasonal Sessions</h2><p class="price-intro">Limited-time sessions. Ask about upcoming dates.</p></div></div>
             <div class="package-grid">
-              <article class="package-card"><h3>Holiday Mini Session</h3><p class="package-card__price">$125 <span>30 minutes</span></p><ul><li>Studio, choice of 3 Christmas backdrops</li><li>5 edited photos</li><li>Gallery in 48 hours</li></ul><p class="package-card__note">Seasonal. The 2026 dates have passed.</p><a class="button" href="/contact/#inquiry-form">Ask about next season</a></article>
-              <article class="package-card"><h3>Holiday Full Session</h3><p class="package-card__price">$225 <span>1 hour</span></p><ul><li>Studio, choice of 3 Christmas backdrops</li><li>10 edited photos</li><li>Gallery in 72 hours</li></ul><p class="package-card__note">Seasonal. 72-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form">Ask about next season</a></article>
-              <article class="package-card"><h3>Headshot Mini Session</h3><p class="package-card__price">$50 <span>15 minutes</span></p><ul><li>Black, tan, or white backdrop</li><li>3 retouched images</li><li>Delivered in 48 hours</li></ul><p class="package-card__note">Seasonal offering.</p><a class="button" href="/contact/#inquiry-form">Ask about dates</a></article>
+              <article class="package-card"><h3>Holiday Mini Session</h3><p class="package-card__price">$125 <span>30 minutes</span></p><ul><li>Studio, choice of 3 Christmas backdrops</li><li>5 edited photos</li><li>Gallery in 48 hours</li></ul><p class="package-card__note">Seasonal. The 2026 dates have passed.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about next season: Holiday Mini Session">Ask about next season</a></article>
+              <article class="package-card"><h3>Holiday Full Session</h3><p class="package-card__price">$225 <span>1 hour</span></p><ul><li>Studio, choice of 3 Christmas backdrops</li><li>10 edited photos</li><li>Gallery in 72 hours</li></ul><p class="package-card__note">Seasonal. 72-hour notice to reschedule or cancel.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about next season: Holiday Full Session">Ask about next season</a></article>
+              <article class="package-card"><h3>Headshot Mini Session</h3><p class="package-card__price">$50 <span>15 minutes</span></p><ul><li>Black, tan, or white backdrop</li><li>3 retouched images</li><li>Delivered in 48 hours</li></ul><p class="package-card__note">Seasonal offering.</p><a class="button" href="/contact/#inquiry-form" aria-label="Ask about dates: Headshot Mini Session">Ask about dates</a></article>
             </div>
+            <a class="price-back" href="#price-nav">Back to all categories</a>
           </div>
         </section>
         <section class="section" aria-labelledby="pricing-fit-title">
@@ -233,5 +295,14 @@
     </footer>
     
   <script src="/assets/site.js?v=conversion2026a" defer></script>
+  <script>
+    /* Keep the category bar directly under the sticky header at every width */
+    (() => {
+      const header = document.querySelector(".site-header");
+      const page = document.querySelector(".pricing-page");
+      if (!header || !page || !window.ResizeObserver) return;
+      new ResizeObserver(() => page.style.setProperty("--price-top", header.offsetHeight + "px")).observe(header);
+    })();
+  </script>
 </body>
 </html>
